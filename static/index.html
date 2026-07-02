@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Etsy Image Puller</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <span class="corner corner--tl">+</span>
+        <span class="corner corner--tr">−</span>
+        <span class="corner corner--bl">−</span>
+        <span class="corner corner--br">+</span>
+
+        <div class="hero">
+          <p class="eyebrow">ETSY IMAGE EXTRACTION</p>
+          <h1>Extract Every Listing Image</h1>
+          <p class="subtitle">
+            Paste an Etsy listing URL, preview the images, select the ones you want, and download them.
+          </p>
+        </div>
+
+        <form id="linkForm" class="search" autocomplete="off">
+          <label class="url-field" for="listingUrl">
+            <span class="link-icon" aria-hidden="true"></span>
+            <input
+              id="listingUrl"
+              name="listingUrl"
+              type="url"
+              inputmode="url"
+              value="https://www.etsy.com/listing/4447901546/bangkok-thailand-sticker-thai-temple"
+              required
+            />
+          </label>
+          <button class="glass-button primary" type="submit">Get Images</button>
+        </form>
+
+        <p class="info-note">Only download images you own or have permission to use.</p>
+
+        <div id="message" class="message" hidden></div>
+
+        <section id="sourceFallback" class="fallback" hidden>
+          <div class="fallback__head">
+            <span>Backup extraction</span>
+            <span>Use ETSY_API_KEY for best results</span>
+          </div>
+          <textarea id="sourceInput" placeholder="If API access is not configured, paste Etsy page source here"></textarea>
+          <button id="sourceBtn" class="secondary" type="button">Extract from source</button>
+        </section>
+
+        <section class="results">
+          <div class="results__bar">
+            <span id="countText">8 images found</span>
+            <div class="results__controls">
+              <button id="selectAllBtn" class="text-button" type="button">Select All</button>
+              <button id="clearBtn" class="text-button" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="grid" class="grid">
+          </div>
+        </section>
+
+        <div class="actions" aria-live="polite">
+          <span id="selectedText">0 selected</span>
+          <div class="actions__buttons">
+            <button id="downloadSelectedBtn" class="glass-button secondary" type="button" disabled>Download Selected</button>
+            <button id="downloadAllBtn" class="glass-button ghost" type="button" disabled>Download All</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

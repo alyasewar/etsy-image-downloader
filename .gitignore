@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.py[cod]
+.DS_Store
+etsy-images.zip
+etsy-selected-images.zip
+etsy-all-images.zip
