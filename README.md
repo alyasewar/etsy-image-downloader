@@ -1,74 +1,20 @@
-# Etsy Image Puller
+# Etsy Image Downloader
 
-A desktop web app for extracting, previewing, selecting, and downloading images from Etsy listing URLs.
+Paste an Etsy listing link, pick the photos you want, and download them as a ZIP in full size. It runs on your own computer and needs only Python.
 
-The app uses Etsy's official Open API when `ETSY_API_KEY` is configured. It also includes a page-source fallback for local recovery when API access is unavailable.
+## Run it
 
-## Features
+1. Get a free key from [Etsy's developer page](https://www.etsy.com/developers/your-apps).
+2. Copy `.env.example` to `.env` and put the key after `ETSY_API_KEY=`.
+3. Run `python3 server.py` (Python 3.9 or newer, nothing to install) and open <http://127.0.0.1:3000>.
 
-- Paste an Etsy listing URL
-- Extract listing images through Etsy Open API v3
-- Preview images in a 3-column desktop grid
-- Select individual images, select all, or clear selection
-- Download selected images as a ZIP
-- Download all extracted images as a ZIP
+To use another port, set `PORT` in `.env`.
 
-## Requirements
+## How it works
 
-- Python 3.9+
-- Etsy API key
+1. The listing number is read from the link and sent to Etsy's [Open API](https://developers.etsy.com/documentation/), which returns every photo in its largest size.
+2. Without a key, the app tries to read the listing page itself. Etsy often blocks that, so you can also paste the page's source into a box.
+3. From a page, each photo turns up in several sizes. The app strips the size from each address, keeps one of each, and asks for the full-size version.
+4. The photos you ticked are zipped by the local server. It only downloads from Etsy's image host, `i.etsystatic.com`.
 
-No Python package installation is required.
-
-## Etsy API Key
-
-Create an Etsy developer app and copy its API key. Then create a local `.env` file:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env`:
-
-```env
-ETSY_API_KEY=your_real_etsy_api_key
-PORT=3000
-```
-
-Do not commit `.env`.
-
-## Run
-
-```bash
-python3 server.py
-```
-
-Open:
-
-```text
-http://127.0.0.1:3000
-```
-
-Use another port when needed:
-
-```bash
-PORT=3001 python3 server.py
-```
-
-## How It Works
-
-1. The server parses the listing ID from URLs like:
-
-   ```text
-   https://www.etsy.com/listing/4447901546/bangkok-thailand-sticker-thai-temple
-   ```
-
-2. If `ETSY_API_KEY` is set, it requests listing images from Etsy Open API v3.
-3. If API access is not configured and Etsy blocks direct page fetching, the app shows a backup source extraction box.
-4. Downloads are created server-side as ZIP files from `i.etsystatic.com` image URLs.
-
-## Notes
-
-- Only download images you own or have permission to use.
-- Some Etsy listing data requires valid API access or may be unavailable for inactive/private listings.
-- The source fallback is for local use only and is not a replacement for a proper Etsy API key.
+Listings that are private or no longer active may not work. Only download photos you own or have permission to use.
